@@ -24,15 +24,16 @@ struct Home: StaticPage {
           .class("rounded-circle", "object-fit-cover", "d-block", "mx-auto", "shadow")
           .margin(.top, 30)
       }
-      .style(.backgroundImage, "linear-gradient(rgba(54,59,61,0.8),rgba(54,59,61,0.8)),url('/images/headerimage.jpg')")
+      //.style(.backgroundImage, "linear-gradient(rgba(54,59,61,0.8),rgba(54,59,61,0.8)),url('/images/bergsee.jpg')")
+      .style(.backgroundImage, "url('/images/bergsee.jpg')")
       .style(.backgroundSize, "cover")
-      .style(.backgroundPosition, "top")
+      .style(.backgroundPosition, "center -100px")
       .style(.borderRadius, "0 0 40px 40px")
-      .padding(.top, 80)
-      .padding(.bottom, 60)
+      .padding(.top, 60)
+      .padding(.bottom, 80)
     VStack(alignment: .center) {
       Section {
-        VStack(alignment: .center) {
+        VStack(alignment: .center, spacing: 10) {
           //        AboutMe-Text
           Text("Hi guys, welcome to my portfolio.")
             .font(.title3)
