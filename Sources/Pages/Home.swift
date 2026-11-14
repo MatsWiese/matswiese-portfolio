@@ -3,6 +3,7 @@ import Ignite
 
 struct App {
     let title: String
+  let appIcon: String
     let imageString: String
     let iPhoneFrame: String
     let pageURL: String
@@ -12,7 +13,9 @@ struct Home: StaticPage {
     var title = "my Apps"
 
     let apps: [App] = [
-      App(title: "Handsfree Laptimer", imageString: "/images/screenshotHandsfreeLaptimer.png", iPhoneFrame: "/images/iphoneFrame white.png", pageURL: "https://laptimer.matswiese.app"),
+      App(title: "Handsfree Laptimer", appIcon: "/images/laptimerpage/appiconHandsfreeLaptimer.png", imageString: "/images/laptimerpage/screenshotHandsfreeLaptimer.png", iPhoneFrame: "/images/iphoneFrame white.png", pageURL: "https://laptimer.matswiese.app"),
+      
+      App(title: "WhoopRace", appIcon: "/images/whooprace/whoopraceIcon.png", imageString: "/images/whooprace/screenshotWhoopRace.jpg", iPhoneFrame: "/images/iphoneFrame blue.png", pageURL: "https://whooprace.matswiese.app")
     ]
 
   var body: some HTML {
@@ -37,7 +40,7 @@ struct Home: StaticPage {
           //        AboutMe-Text
           Text("Hi guys, welcome to my portfolio.")
             .font(.title3)
-          Text("My name is Mats Wiese. Beside sports, I was always interested in technics, computers and stuff. After becoming a sportsscientist and working as a therapist for people with psychosomatic deseases for over a decade, I decided to lean in and learn coding. I started with SwiftUI, because there are enough ideas in my head to build an app for that.")
+          Text("My name is Mats Wiese. Beside sports, I was always interested in technics, computers and stuff. After becoming a sportsscientist and working as a therapist for people with psychosomatic deseases for over a decade, I decided to lean in and learn coding. I started with SwiftUI, because there are enough ideas in my head to build *an app for that*.")
             .font(.title4)
             .fontWeight(.thin)
         }
@@ -47,25 +50,36 @@ struct Home: StaticPage {
       }
       // Apps grid
       Section {
-        let app = apps[0]
-        VStack(alignment: .center) {
-          LinkGroup(target: app.pageURL) {
+//        let app = apps[0]
+        HStack(alignment: .center) {
+          ForEach(apps) { app in
             VStack(alignment: .center) {
-              ZStack {
-                Image(decorative: "\(app.iPhoneFrame)")
-                  .resizable()
-                  .frame(height: 520)
-                Image(decorative: "\(app.imageString)")
-                  .resizable()
-                  .frame(height: 500)
-                  .style(.borderRadius, "22px")
-                  .padding(.top, 4)
+              LinkGroup(target: app.pageURL) {
+                VStack(alignment: .center) {
+                  ZStack {
+                    Image(decorative: "\(app.iPhoneFrame)")
+                      .resizable()
+                      .frame(height: 520)
+                    Image(decorative: "\(app.imageString)")
+                      .resizable()
+                      .frame(height: 500)
+                      .style(.borderRadius, "22px")
+                      .padding(.top, 4)
+                  }
+//                  HStack(alignment: .center) {
+                    Image(decorative: "\(app.appIcon)")
+                      .resizable()
+                      .frame(height: 80)
+                      .margin(.top, 20)
+                    Text(app.title)
+                      .font(.title3)
+                      .fontWeight(.thin)
+                      .margin(.top, 20)
+//                  }
+                }
               }
-              Text(app.title)
-                .font(.title3)
-                .fontWeight(.thin)
-                .margin(.top, 20)
             }
+            .margin(100)
           }
         }
       }
